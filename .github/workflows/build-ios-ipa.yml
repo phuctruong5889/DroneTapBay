@@ -1,0 +1,50 @@
+name: Build iOS IPA (DroneTapBay)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "ios-app/**"
+      - ".github/workflows/build-ios-ipa.yml"
+
+jobs:
+  build-ipa:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project
+        working-directory: ios-app
+        run: xcodegen generate
+
+      - name: Build Unsigned iOS App (Release)
+        working-directory: ios-app
+        run: |
+          xcodebuild \
+            -project DroneTapBay.xcodeproj \
+            -scheme DroneTapBay \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package .ipa for Sideloadly / AltStore
+        working-directory: ios-app
+        run: |
+          mkdir -p dist/Payload
+          cp -r build/Build/Products/Release-iphoneos/DroneTapBay.app dist/Payload/
+          cd dist
+          zip -r ../DroneTapBay.ipa Payload
+
+      - name: Upload DroneTapBay.ipa Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DroneTapBay-iOS-IPA
+          path: ios-app/DroneTapBay.ipa

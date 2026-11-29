@@ -1,0 +1,50 @@
+CompileFlags:
+  Remove:
+    - -mlongcalls
+    - -fstrict-volatile-bitfields
+    - -fno-tree-switch-conversion
+    - -freorder-blocks
+    - -Wno-frame-address
+    - -fipa-pta
+  Add:
+    - -std=gnu++17
+    - -D__XTENSA__
+    - -DESP32
+    - -DESP_PLATFORM
+    - -DARDUINO=10812
+    - -DARDUINO_ARCH_ESP32
+    - -DARDUINO_ESP32_DEV
+    - -DF_CPU=240000000L
+    - -DHAVE_CONFIG_H
+    - -DSSIZE_MAX=2147483647
+    - -IC:/DRONE/DroneTapBay/include
+    - -IC:/DRONE/DroneTapBay/src
+    - -IC:/DRONE/DroneTapBay/lib/Config
+    - -IC:/DRONE/DroneTapBay/lib/System
+    - -IC:/DRONE/DroneTapBay/lib/Hardware
+    - -IC:/DRONE/DroneTapBay/lib/Sensors
+    - -IC:/DRONE/DroneTapBay/lib/Control
+    - -IC:/DRONE/DroneTapBay/lib/Flight
+    - -IC:/DRONE/DroneTapBay/lib/Communication
+    - -IC:/DRONE/DroneTapBay/.pio/libdeps/esp32doit-devkit-v1/ArduinoJson/src
+    - -IC:/DRONE/DroneTapBay/.pio/libdeps/esp32doit-devkit-v1/ESPAsyncWebServer-esphome/src
+    - -IC:/DRONE/DroneTapBay/.pio/libdeps/esp32doit-devkit-v1/AsyncTCP-esphome/src
+    - -IC:/Users/ADMIN/.platformio/packages/framework-arduinoespressif32/cores/esp32
+    - -IC:/Users/ADMIN/.platformio/packages/framework-arduinoespressif32/variants/doitESP32devkitV1
+    - -IC:/Users/ADMIN/.platformio/packages/framework-arduinoespressif32/libraries/Wire/src
+    - -IC:/Users/ADMIN/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src
+    - -IC:/Users/ADMIN/.platformio/packages/framework-arduinoespressif32/libraries/DNSServer/src
+    - -IC:/Users/ADMIN/.platformio/packages/framework-arduinoespressif32/libraries/Preferences/src
+    - -IC:/Users/ADMIN/.platformio/packages/framework-arduinoespressif32/libraries/FS/src
+    - -isystemC:/Users/ADMIN/.platformio/packages/toolchain-xtensa-esp32/xtensa-esp32-elf/include/c++/8.4.0
+    - -isystemC:/Users/ADMIN/.platformio/packages/toolchain-xtensa-esp32/xtensa-esp32-elf/include/c++/8.4.0/xtensa-esp32-elf
+    - -isystemC:/Users/ADMIN/.platformio/packages/toolchain-xtensa-esp32/xtensa-esp32-elf/include/c++/8.4.0/backward
+    - -isystemC:/Users/ADMIN/.platformio/packages/toolchain-xtensa-esp32/lib/gcc/xtensa-esp32-elf/8.4.0/include
+    - -isystemC:/Users/ADMIN/.platformio/packages/toolchain-xtensa-esp32/lib/gcc/xtensa-esp32-elf/8.4.0/include-fixed
+    - -isystemC:/Users/ADMIN/.platformio/packages/toolchain-xtensa-esp32/xtensa-esp32-elf/sys-include
+    - -isystemC:/Users/ADMIN/.platformio/packages/toolchain-xtensa-esp32/xtensa-esp32-elf/include
+
+Diagnostics:
+  Suppress:
+    - pp_including_mainfile_in_preamble
+    - drv_unknown_argument
