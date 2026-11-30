@@ -7,6 +7,9 @@ on:
       - "ios-app/**"
       - ".github/workflows/build-ios-ipa.yml"
 
+permissions:
+  contents: write
+
 jobs:
   build-ipa:
     runs-on: macos-15
@@ -24,7 +27,8 @@ jobs:
       - name: Build Unsigned iOS App (Release)
         working-directory: ios-app
         run: |
-          xcodebuild \
+          set -o pipefail
+          if ! xcodebuild \
             -project DroneTapBay.xcodeproj \
             -scheme DroneTapBay \
             -configuration Release \
@@ -34,7 +38,13 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
-            build
+            build 2>&1 | tee build.log; then
+            echo "=== COMPILER ERRORS ==="
+            grep -E "error:|fatal error:|BUILD FAILED" build.log | head -n 25 | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+            exit 1
+          fi
 
       - name: Package .ipa for Sideloadly / AltStore
         working-directory: ios-app
@@ -49,3 +59,13 @@ jobs:
         with:
           name: DroneTapBay-iOS-IPA
           path: ios-app/DroneTapBay.ipa
+
+      - name: Publish DroneTapBay.ipa to GitHub Release (Direct Download)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete latest --yes 2>/dev/null || true
+          git push origin :refs/tags/latest 2>/dev/null || true
+          gh release create latest ios-app/DroneTapBay.ipa \
+            --title "DroneTapBay iOS App (Latest)" \
+            --notes "File DroneTapBay.ipa không ký (unsigned) dùng để cài lên iPhone bằng Sideloadly / AltStore."
