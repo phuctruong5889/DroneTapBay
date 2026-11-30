@@ -31,15 +31,15 @@ final class UdpDroneClient: ObservableObject {
     private var ctrlTimer: DispatchSourceTimer?
     private var pingTimer: DispatchSourceTimer?
 
-    // Bản sao thread-safe dùng trên `queue`
+    // Bản sao thread-safe dùng trên `queue` (tránh trùng tên backing storage `_` của @Published)
     private let lock = NSLock()
-    private var _throttle: Float = 1000.0
-    private var _rollDeg: Float = 0.0
-    private var _pitchDeg: Float = 0.0
-    private var _yawDps: Float = 0.0
-    private var _armRequested: Bool = false
-    private var _emergencyStop: Bool = false
-    private var _acroMode: Bool = false
+    private var txThrottle: Float = 1000.0
+    private var txRollDeg: Float = 0.0
+    private var txPitchDeg: Float = 0.0
+    private var txYawDps: Float = 0.0
+    private var txArmRequested: Bool = false
+    private var txEmergencyStop: Bool = false
+    private var txAcroMode: Bool = false
 
     private var seq: UInt8 = 0
     private var lastRxTime: Date = .distantPast
@@ -104,8 +104,8 @@ final class UdpDroneClient: ObservableObject {
     // Cập nhật từ Joystick (gọi ở tốc độ cảm ứng 60-120Hz, an toàn lock)
     func updateLeftStick(throttleUs: Float, yawRate: Float) {
         lock.lock()
-        _throttle = throttleUs
-        _yawDps = yawRate
+        txThrottle = throttleUs
+        txYawDps = yawRate
         lock.unlock()
         DispatchQueue.main.async {
             self.throttle = throttleUs
@@ -115,8 +115,8 @@ final class UdpDroneClient: ObservableObject {
 
     func updateRightStick(roll: Float, pitch: Float) {
         lock.lock()
-        _rollDeg = roll
-        _pitchDeg = pitch
+        txRollDeg = roll
+        txPitchDeg = pitch
         lock.unlock()
         DispatchQueue.main.async {
             self.rollDeg = roll
@@ -127,8 +127,8 @@ final class UdpDroneClient: ObservableObject {
     func toggleArm() {
         let next = !armRequested
         lock.lock()
-        _armRequested = next
-        if next { _emergencyStop = false }
+        txArmRequested = next
+        if next { txEmergencyStop = false }
         lock.unlock()
         armRequested = next
         if next { emergencyStop = false }
@@ -138,12 +138,12 @@ final class UdpDroneClient: ObservableObject {
 
     func triggerEmergencyStop() {
         lock.lock()
-        _emergencyStop = true
-        _armRequested = false
-        _throttle = 1000.0
-        _rollDeg = 0.0
-        _pitchDeg = 0.0
-        _yawDps = 0.0
+        txEmergencyStop = true
+        txArmRequested = false
+        txThrottle = 1000.0
+        txRollDeg = 0.0
+        txPitchDeg = 0.0
+        txYawDps = 0.0
         lock.unlock()
 
         emergencyStop = true
@@ -164,7 +164,7 @@ final class UdpDroneClient: ObservableObject {
 
     func clearEmergencyStop() {
         lock.lock()
-        _emergencyStop = false
+        txEmergencyStop = false
         lock.unlock()
         emergencyStop = false
     }
@@ -172,7 +172,7 @@ final class UdpDroneClient: ObservableObject {
     func toggleMode() {
         let next = !acroMode
         lock.lock()
-        _acroMode = next
+        txAcroMode = next
         lock.unlock()
         acroMode = next
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
@@ -197,13 +197,13 @@ final class UdpDroneClient: ObservableObject {
 
     private func sendControlPacket() {
         lock.lock()
-        let th = _throttle
-        let ro = _rollDeg
-        let pi = _pitchDeg
-        let ya = _yawDps
-        let ar = _armRequested
-        let em = _emergencyStop
-        let ac = _acroMode
+        let th = txThrottle
+        let ro = txRollDeg
+        let pi = txPitchDeg
+        let ya = txYawDps
+        let ar = txArmRequested
+        let em = txEmergencyStop
+        let ac = txAcroMode
         lock.unlock()
 
         seq &+= 1
