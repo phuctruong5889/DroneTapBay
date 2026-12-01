@@ -5,7 +5,3 @@ compile_commands.json
 .vscode/c_cpp_properties.json
 .vscode/launch.json
 .vscode/ipch
-ios-app/build
-ios-app/dist
-ios-app/*.xcodeproj
-ios-app/*.ipa

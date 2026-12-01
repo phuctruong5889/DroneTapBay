@@ -67,14 +67,15 @@
 #define PIN_LED_STATUS 2 // LED tích hợp trên board ESP32
 
 // -----------------------------------------------------------------------------
-// Wi-Fi (SoftAP Mode) & UDP Binary Control (Độ trễ thấp cho App iOS)
+// Wi-Fi (SoftAP Mode) & WebSocket Binary (12B + TCP_NODELAY)
 // -----------------------------------------------------------------------------
 #define WIFI_AP_SSID "DroneTapBay"
 #define WIFI_AP_PASS "drone1234" // Tối thiểu 8 ký tự
 #define WIFI_AP_CHANNEL 1
-#define WIFI_AP_MAX_CONN 1 // 1 thiết bị điều khiển duy nhất để tối ưu airtime & độ trễ
+#define WIFI_AP_MAX_CONN 2 // Giới hạn tối đa 2 thiết bị để tối ưu băng thông & độ trễ
 #define WIFI_AP_IP "192.168.4.1"
-#define UDP_CONTROL_PORT 4210 // Cổng UDP nhận lệnh bay 50Hz & gửi Telemetry 10Hz
+#define WEB_SERVER_PORT 80
+#define WS_PATH "/ws"
 
 // -----------------------------------------------------------------------------
 // Control — Complementary Filter

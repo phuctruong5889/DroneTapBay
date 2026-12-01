@@ -3,13 +3,14 @@
 // wifi_manager.h — Module Communication: Quản lý Wi-Fi SoftAP độ trễ thấp
 //
 // Chức năng:
-//   - Khởi tạo SoftAP độc lập tại IP tĩnh 192.168.4.1
-//   - Tối ưu độ trễ cho UDP: WIFI_PS_NONE, băng thông HT20, công suất phát tối đa
-//   - Không chạy DNS Captive Portal (không cần trình duyệt Web)
+//   - Khởi tạo SoftAP tại IP tĩnh 192.168.4.1
+//   - Tối ưu độ trễ radio: WIFI_PS_NONE, băng thông HT20, TX Power 19.5dBm
+//   - DNS Captive Portal (chỉ chạy khi DISARMED) giúp iOS/Android giữ Wi-Fi
 // =============================================================================
 
 #include <Arduino.h>
 #include <WiFi.h>
+#include <DNSServer.h>
 #include "config.h"
 
 class WifiManager {
@@ -21,7 +22,9 @@ public:
     bool      hasClients() const;
     uint8_t   getClientCount() const;
     IPAddress getIp() const;
+    void      update();
 
 private:
-    bool _initialized;
+    bool      _initialized;
+    DNSServer _dnsServer;
 };

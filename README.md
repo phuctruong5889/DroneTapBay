@@ -6,7 +6,7 @@
 ---
 
 ## 📌 1. Tổng Quan Dự Án & Mục Tiêu
-Xây dựng một Flight Controller cho drone Quadcopter 4 động cơ sử dụng **ESP32 DevKit** và cảm biến **MPU6050**, điều khiển độ trễ thấp qua **UDP Binary 50Hz** bằng ứng dụng **iOS SwiftUI Native**.
+Xây dựng một Flight Controller cho drone Quadcopter 4 động cơ sử dụng **ESP32 DevKit** và cảm biến **MPU6050**, điều khiển độ trễ thấp qua giao diện **Web Wi-Fi PWA (iOS Safari / Android)** sử dụng **WebSocket Binary `ArrayBuffer` (12 bytes @ 50Hz) + `TCP_NODELAY`**.
 
 * **Vi điều khiển**: ESP32 DevKit V1 (Dual-Core 240MHz)
 * **Cảm biến IMU**: MPU6050 (Giao tiếp I2C Fast Mode 400kHz)
@@ -85,12 +85,10 @@ DroneTapBay/
 │   ├── Flight/                     ← [BƯỚC 7] Máy trạng thái FSM, Pre-arm checks & Failsafe
 │   │   ├── flight_fsm.h/.cpp       ← FSM: INIT -> DISARMED -> ARMED -> FAILSAFE
 │   │   └── failsafe.h/.cpp         ← Giám sát mất sóng > 500ms, lật góc > 45°, nút khẩn cấp
-│   ├── Communication/              ← [BƯỚC 6] Wi-Fi SoftAP (HT20, WIFI_PS_NONE) & UDP Binary
-│   │   ├── wifi_manager.h/.cpp     ← Khởi tạo SoftAP DroneTapBay tối ưu độ trễ radio
-│   │   ├── udp_protocol.h          ← Định nghĩa gói nhị phân UDP (CTRL 14B, TELEM 24B, CRC-8)
-│   │   └── udp_control_manager.h/.cpp ← Kênh AsyncUDP 2 chiều cổng 4210 (Zero-Heap)
-├── ios-app/                        ← Ứng dụng iOS SwiftUI Native (NWConnection UDP 50Hz)
-└── .github/workflows/build-ios-ipa.yml ← GitHub Actions tự build file .ipa cho Sideloadly/AltStore
+│   ├── Communication/              ← [BƯỚC 6] Wi-Fi SoftAP (HT20, WIFI_PS_NONE) & WebSocket Binary 12B
+│   │   ├── wifi_manager.h/.cpp     ← Khởi tạo SoftAP DroneTapBay tối ưu độ trễ radio + DNS Captive Portal
+│   │   ├── web_ui.h                ← Giao diện Web PWA (iPhone/Android) gửi ArrayBuffer 12B @ 50Hz (100% Offline)
+│   │   └── web_server_manager.h/.cpp ← WebServer & WebSocket Binary 12B + TCP_NODELAY (Zero-Heap)
 │   └── System/
 │       ├── logger.h/.cpp           ← Hệ thống in log có timestamp
 │       └── pid_storage.h/.cpp      ← [BƯỚC 8] Lưu & nạp tham số PID trong Flash (NVS Preferences)
