@@ -72,7 +72,8 @@
 #define WIFI_AP_SSID "DroneTapBay"
 #define WIFI_AP_PASS "drone1234" // Tối thiểu 8 ký tự
 #define WIFI_AP_CHANNEL 1
-#define WIFI_AP_MAX_CONN 2 // Giới hạn tối đa 2 thiết bị để tối ưu băng thông & độ trễ
+#define WIFI_AP_MAX_CONN                                                       \
+  2 // Giới hạn tối đa 2 thiết bị để tối ưu băng thông & độ trễ
 #define WIFI_AP_IP "192.168.4.1"
 #define WEB_SERVER_PORT 80
 #define WS_PATH "/ws"
@@ -131,6 +132,7 @@
   15 // Số lần đọc MPU6050 lỗi liên tiếp (~60ms) → FAILSAFE
 
 // -----------------------------------------------------------------------------
-// Debug
+// Debug / Serial Logging (0 = Tắt hoàn toàn để tối ưu tốc độ & Flash cho bay thật)
 // -----------------------------------------------------------------------------
+#define ENABLE_SERIAL_LOG 0
 #define SERIAL_BAUD 115200
