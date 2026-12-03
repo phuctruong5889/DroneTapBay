@@ -34,6 +34,8 @@
 // CỜ KIỂM SOÁT AN TOÀN MOTOR VẬT LÝ (BENCH SAFETY LOCK)
 // =============================================================================
 static const bool BENCH_SPIN_MOTORS = true;
+// Tắt log Blackbox CSV khi bay tự do không dây (đặt true nếu muốn ghi log qua USB)
+static constexpr bool ENABLE_BLACKBOX_CSV = false;
 
 // --- Cấu hình FreeRTOS Dual-Core ---------------------------------------------
 static constexpr BaseType_t  CORE_FLIGHT      = 1;
@@ -218,6 +220,7 @@ static void commsTelemetryTask(void* /*param*/) {
 
     uint32_t lastBlinkMs = 0;
     uint32_t lastPrintMs = 0;
+    bool     wasArmed    = false;
 
     for (;;) {
         vTaskDelayUntil(&lastWakeTick, periodTicks);
@@ -289,7 +292,31 @@ static void commsTelemetryTask(void* /*param*/) {
             }
         }
 
-        if (!snap.armed && (nowMs - lastPrintMs >= PRINT_PERIOD_MS)) {
+        // 6. Blackbox CSV 50Hz khi ARMED (trên Core 0) & Serial Monitor 4Hz khi DISARMED
+        if (ENABLE_BLACKBOX_CSV && snap.armed) {
+            if (!wasArmed) {
+                PidTuningParams g;
+                cascadedPID.getGains(g);
+                Serial.printf("PID_CFG,%.3f,%.3f,%.3f,%.3f,%.4f,%.3f,%.3f,%.4f,%.3f,%.3f\n",
+                              g.angleKpRoll, g.angleKpPitch,
+                              g.rateKpRoll,  g.rateKiRoll,  g.rateKdRoll,
+                              g.rateKpPitch, g.rateKiPitch, g.rateKdPitch,
+                              g.rateKpYaw,   g.rateKiYaw);
+                Serial.println("CSV_HDR,ms,thr,r_sp,p_sp,roll,pitch,r_rate,p_rate,y_rate,m1,m2,m3,m4,loopUs");
+            }
+            char csvBuf[112];
+            snprintf(csvBuf, sizeof(csvBuf),
+                     "CSV,%lu,%.0f,%.1f,%.1f,%.2f,%.2f,%.1f,%.1f,%.1f,%u,%u,%u,%u,%lu\n",
+                     (unsigned long)nowMs,
+                     snap.pilotCmd.setpoint.throttle,
+                     snap.pilotCmd.setpoint.roll_angle,
+                     snap.pilotCmd.setpoint.pitch_angle,
+                     snap.att.roll, snap.att.pitch,
+                     snap.att.roll_rate, snap.att.pitch_rate, snap.att.yaw_rate,
+                     snap.motors.m1, snap.motors.m2, snap.motors.m3, snap.motors.m4,
+                     (unsigned long)snap.loopExecUs);
+            Serial.print(csvBuf);
+        } else if (!snap.armed && (nowMs - lastPrintMs >= PRINT_PERIOD_MS)) {
             lastPrintMs = nowMs;
             Serial.println("--------------------------------------------------------------------------------");
             Serial.printf("[FSM TRANG THAI] : >> %s << | Thong bao: %s\n",
@@ -312,6 +339,7 @@ static void commsTelemetryTask(void* /*param*/) {
                           snap.motors.m1, snap.motors.m2, snap.motors.m3, snap.motors.m4,
                           BENCH_SPIN_MOTORS ? "QUAY THAT" : "KHOA AN TOAN 1000us");
         }
+        wasArmed = snap.armed;
     }
 }
 

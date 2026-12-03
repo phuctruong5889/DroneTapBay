@@ -161,16 +161,16 @@ button:active{transform:scale(.96)}
     <h3><span>Hiệu chỉnh PID (Flash NVS)</span><button id="bClosePid">Đóng</button></h3>
     <label class="sync"><input type="checkbox" id="syncRP" checked> Đồng bộ Roll ↔ Pitch (Khung chữ X đối xứng)</label>
     <div class="grid">
-      <div class="field"><label>Angle Kp (Roll)</label><input id="akp_r" type="number" step="0.1" value="2.5"></div>
-      <div class="field"><label>Angle Kp (Pitch)</label><input id="akp_p" type="number" step="0.1" value="2.5"></div>
-      <div class="field"><label>Rate Kp (Roll)</label><input id="rkp_r" type="number" step="0.05" value="0.45"></div>
-      <div class="field"><label>Rate Kp (Pitch)</label><input id="rkp_p" type="number" step="0.05" value="0.45"></div>
-      <div class="field"><label>Rate Ki (Roll)</label><input id="rki_r" type="number" step="0.02" value="0.0"></div>
-      <div class="field"><label>Rate Ki (Pitch)</label><input id="rki_p" type="number" step="0.02" value="0.0"></div>
-      <div class="field"><label>Rate Kd (Roll)</label><input id="rkd_r" type="number" step="0.002" value="0.012"></div>
-      <div class="field"><label>Rate Kd (Pitch)</label><input id="rkd_p" type="number" step="0.002" value="0.012"></div>
-      <div class="field"><label>Yaw Kp</label><input id="rkp_y" type="number" step="0.1" value="1.2"></div>
-      <div class="field"><label>Yaw Ki</label><input id="rki_y" type="number" step="0.02" value="0.10"></div>
+      <div class="field"><label>Angle Kp (Roll)</label><input id="akp_r" type="number" step="0.1" value="4.0"></div>
+      <div class="field"><label>Angle Kp (Pitch)</label><input id="akp_p" type="number" step="0.1" value="4.0"></div>
+      <div class="field"><label>Rate Kp (Roll)</label><input id="rkp_r" type="number" step="0.05" value="1.65"></div>
+      <div class="field"><label>Rate Kp (Pitch)</label><input id="rkp_p" type="number" step="0.05" value="1.65"></div>
+      <div class="field"><label>Rate Ki (Roll)</label><input id="rki_r" type="number" step="0.02" value="0.20"></div>
+      <div class="field"><label>Rate Ki (Pitch)</label><input id="rki_p" type="number" step="0.02" value="0.20"></div>
+      <div class="field"><label>Rate Kd (Roll)</label><input id="rkd_r" type="number" step="0.002" value="0.022"></div>
+      <div class="field"><label>Rate Kd (Pitch)</label><input id="rkd_p" type="number" step="0.002" value="0.022"></div>
+      <div class="field"><label>Yaw Kp</label><input id="rkp_y" type="number" step="0.1" value="1.80"></div>
+      <div class="field"><label>Yaw Ki</label><input id="rki_y" type="number" step="0.02" value="0.25"></div>
     </div>
     <div class="m-act">
       <button id="bResetPid" style="background:#b91c1c">Khôi phục mặc định</button>

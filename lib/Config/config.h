@@ -89,31 +89,30 @@
 // Bộ thông số khởi điểm AN TOÀN (Conservative Baseline) cho lần dò PID đầu tiên
 // -----------------------------------------------------------------------------
 // Vòng ngoài: Góc (Angle Loop) -> Ra tốc độ góc mong muốn (°/s)
-#define PID_ANGLE_KP_ROLL 2.5f
+// Đã hiệu chuẩn thực tế qua Blackbox Test #4 (Pin 2S 7.4V, Pitch ±1.9°, Roll ±1.1°)
+#define PID_ANGLE_KP_ROLL 4.0f
 #define PID_ANGLE_KI_ROLL 0.0f
 #define PID_ANGLE_KD_ROLL 0.0f
 #define PID_ANGLE_MAX_RATE 150.0f // Tốc độ góc cực đại ở STABILIZE (deg/s)
 #define PID_ACRO_MAX_RATE 180.0f  // Tốc độ góc cực đại ở ACRO (deg/s)
 
-#define PID_ANGLE_KP_PITCH 2.5f
+#define PID_ANGLE_KP_PITCH 4.0f
 #define PID_ANGLE_KI_PITCH 0.0f
 #define PID_ANGLE_KD_PITCH 0.0f
 
-// Vòng trong: Tốc độ góc (Rate Loop) -> Ra lực hiệu chỉnh động cơ (PWM delta
-// µs)
-#define PID_RATE_KP_ROLL 0.45f
-#define PID_RATE_KI_ROLL                                                       \
-  0.0f // Bắt đầu từ 0 khi dò P & D, sau đó nâng lên ~0.10 - 0.20
-#define PID_RATE_KD_ROLL 0.012f
+// Vòng trong: Tốc độ góc (Rate Loop) -> Ra lực hiệu chỉnh động cơ (PWM delta µs)
+#define PID_RATE_KP_ROLL 1.65f
+#define PID_RATE_KI_ROLL 0.20f
+#define PID_RATE_KD_ROLL 0.022f
 #define PID_RATE_I_MAX_ROLL 100.0f // Chống bão hòa tích phân
 
-#define PID_RATE_KP_PITCH 0.45f
-#define PID_RATE_KI_PITCH 0.0f
-#define PID_RATE_KD_PITCH 0.012f
+#define PID_RATE_KP_PITCH 1.65f
+#define PID_RATE_KI_PITCH 0.20f
+#define PID_RATE_KD_PITCH 0.022f
 #define PID_RATE_I_MAX_PITCH 100.0f
 
-#define PID_RATE_KP_YAW 1.2f
-#define PID_RATE_KI_YAW 0.10f
+#define PID_RATE_KP_YAW 1.80f
+#define PID_RATE_KI_YAW 0.25f
 #define PID_RATE_KD_YAW 0.0f
 #define PID_RATE_I_MAX_YAW 80.0f
 
